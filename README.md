@@ -9,12 +9,13 @@
 
 **Cut Claude Code and Codex token costs. Local-first. Honest numbers.**
 
-Compresso is a desktop app for macOS and Linux that runs a local compression layer between your AI coding agents and their providers. It compresses the tool output, logs, files and history that bloat every request, before the request is billed. Your prompts never touch our servers.
+Compresso is a desktop app for macOS, Linux and Windows that runs a local compression layer between your AI coding agents and their providers. It compresses the tool output, logs, files and history that bloat every request, before the request is billed. Your prompts never touch our servers.
 
 [![Download](https://img.shields.io/github/v/release/armanzeroeight/compresso?label=Download&style=for-the-badge&color=183d30)](https://compresso.ai/download)
 [![Website](https://img.shields.io/badge/compresso.ai-website-183d30?style=for-the-badge)](https://compresso.ai)
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-555?style=for-the-badge&logo=apple&logoColor=white)](https://compresso.ai/download#mac)
 [![Linux](https://img.shields.io/badge/Linux-x86--64-555?style=for-the-badge&logo=linux&logoColor=white)](https://compresso.ai/download#linux)
+[![Windows](https://img.shields.io/badge/Windows%2011-x86--64-555?style=for-the-badge)](https://compresso.ai/download#windows)
 
 ## Features
 
@@ -56,7 +57,9 @@ sudo apt install ./Compresso_*.deb
 chmod +x Compresso_*.AppImage
 ```
 
-On first launch the app walks you through signing in and connecting Claude Code and Codex. After that it offers updates itself, from a signed manifest. A Windows version is coming.
+**Windows 11, 64-bit Intel or AMD.** Download the `.exe` and open it. This version is not signed with a Windows certificate yet, so Windows may say it protected your PC: choose **More info**, then **Run anyway**. A PC with Smart App Control turned on blocks unsigned apps, and Compresso cannot be installed there for now.
+
+On first launch the app walks you through signing in and connecting Claude Code and Codex. After that it offers updates itself, from a signed manifest.
 
 ## What it never does
 
