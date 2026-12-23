@@ -1,7 +1,7 @@
 <a href="https://compresso.ai">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
-    <img alt="Compresso: same answers, fewer tokens. A local compression layer that sits between Claude Code and Codex and the provider, on macOS." src="docs/hero-light.png">
+    <img alt="Compresso: same answers, fewer tokens. A local compression layer that sits between Claude Code and Codex and the provider." src="docs/hero-light.png">
   </picture>
 </a>
 
@@ -9,11 +9,12 @@
 
 **Cut Claude Code and Codex token costs. Local-first. Honest numbers.**
 
-Compresso is a macOS app that runs a local compression layer between your AI coding agents and their providers. It compresses the tool output, logs, files and history that bloat every request, before the request is billed. Your prompts never leave your Mac.
+Compresso is a desktop app for macOS and Linux that runs a local compression layer between your AI coding agents and their providers. It compresses the tool output, logs, files and history that bloat every request, before the request is billed. Your prompts never touch our servers.
 
-[![Download for macOS](https://img.shields.io/github/v/release/armanzeroeight/compresso?label=Download%20for%20macOS&style=for-the-badge&logo=apple&logoColor=white&color=183d30)](https://github.com/armanzeroeight/compresso/releases/latest)
+[![Download](https://img.shields.io/github/v/release/armanzeroeight/compresso?label=Download&style=for-the-badge&color=183d30)](https://compresso.ai/download)
 [![Website](https://img.shields.io/badge/compresso.ai-website-183d30?style=for-the-badge)](https://compresso.ai)
-[![macOS 14+](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-555?style=for-the-badge)](https://github.com/armanzeroeight/compresso/releases/latest)
+[![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-555?style=for-the-badge&logo=apple&logoColor=white)](https://compresso.ai/download#mac)
+[![Linux](https://img.shields.io/badge/Linux-x86--64-555?style=for-the-badge&logo=linux&logoColor=white)](https://compresso.ai/download#linux)
 
 ## Features
 
@@ -26,7 +27,7 @@ Compresso is a macOS app that runs a local compression layer between your AI cod
 
 ## What it does
 
-Your agent talks to a loopback port on your Mac instead of talking to the provider directly. Compresso compresses what it finds in the request, then forwards it to Anthropic or OpenAI under your own credentials.
+Your agent talks to a loopback port on your computer instead of talking to the provider directly. Compresso compresses what it finds in the request, then forwards it to Anthropic or OpenAI under your own credentials.
 
 It compresses; it does not summarize, and it does not drop messages. Every message stays where it is and what shrinks is the contents, so the model sees the same conversation with less of it spent on repetition. Source code is routed straight through untouched.
 
@@ -39,20 +40,30 @@ Full pipeline: [how it works](https://compresso.ai/how-it-works).
 
 ## Install
 
-Requires macOS 14 (Sonoma) or later on Apple Silicon.
+Every download is on [compresso.ai/download](https://compresso.ai/download) and in the [latest release](https://github.com/armanzeroeight/compresso/releases/latest).
 
-1. Download the `.dmg` from the [latest release](https://github.com/armanzeroeight/compresso/releases/latest)
-2. Open it and drag **Compresso** to Applications
-3. Launch it. It appears in your menu bar and walks you through connecting Claude Code and Codex.
+**macOS 14 or later, Apple Silicon.** Open the `.dmg`, drag **Compresso** to Applications and launch it. Every release is signed and notarized by Apple.
 
-Every release is code-signed and notarized by Apple, so macOS opens it without Gatekeeper warnings, and each one carries a signed auto-update manifest that keeps the app current after the first install.
+**Ubuntu 22.04, Debian 12 or later, 64-bit Intel or AMD.** Download the `.deb`, then run this in the folder it is in:
+
+```sh
+sudo apt install ./Compresso_*.deb
+```
+
+**Other Linux, 64-bit Intel or AMD.** Download the `.AppImage`, allow it to run, then open it:
+
+```sh
+chmod +x Compresso_*.AppImage
+```
+
+On first launch the app walks you through signing in and connecting Claude Code and Codex. After that it offers updates itself, from a signed manifest. A Windows version is coming.
 
 ## What it never does
 
 This is the part worth reading twice. Each item is enforced in code, not promised in marketing copy.
 
-- **Your prompts and code never reach our servers.** Compression runs entirely on your Mac. Requests go from your agent, through a local loopback port, straight to Anthropic or OpenAI. Our servers never see a prompt, a file, or a line of your code.
-- **Your credentials are never collected, stored, or logged.** The `Authorization` header is copied through byte for byte. It is read in exactly one place, on your Mac, in memory, for one purpose: working out which Claude or ChatGPT plan you are on, so the app can offer the tier that matches. The request type used for routing and counting has no field that could hold a credential. Compresso never touches the credential files your tools keep on disk.
+- **Your prompts and code never reach our servers.** Compression runs entirely on your computer. Requests go from your agent, through a local loopback port, straight to Anthropic or OpenAI. Our servers never see a prompt, a file, or a line of your code.
+- **Your credentials are never collected, stored, or logged.** The `Authorization` header is copied through byte for byte. It is read in exactly one place, on your computer, in memory, for one purpose: working out which Claude or ChatGPT plan you are on, so the app can offer the tier that matches. The request type used for routing and counting has no field that could hold a credential. Compresso never touches the credential files your tools keep on disk.
 - **Only aggregate counters leave your machine.** Tokens before, tokens after, tokens saved, request counts, per agent, per day, plus your account email and device registration. No prompts, no code, no file names, no payloads. Every field is listed in the [privacy policy](https://compresso.ai/privacy).
 - **It binds to loopback only.** A non-loopback `Host`, or any `Origin` at all, gets a 403.
 - **It rewrites exactly one header.** On the direct-to-upstream path, `Host`, so TLS SNI lines up. The body is forwarded byte for byte.
@@ -112,7 +123,7 @@ Five-day free trial, no card up front. After that, a tier that matches the plan 
 | Max 5x | Claude Max 5x, ChatGPT Pro | $15 |
 | Max 20x | Claude Max 20x, ChatGPT Pro 20x | $30 |
 
-Every tier includes everything, up to 2 Macs per account. Yearly billing and an introductory discount are on [compresso.ai/pricing](https://compresso.ai/pricing). Billing is handled by Polar as merchant of record, so card details never reach us. You subscribe inside the app, not on the website.
+Every tier includes everything, up to 2 computers per account. Yearly billing and an introductory discount are on [compresso.ai/pricing](https://compresso.ai/pricing). Billing is handled by Polar as merchant of record, so card details never reach us. You subscribe inside the app, not on the website.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/app-agents-dark.png">
@@ -141,8 +152,8 @@ Yes. Compresso runs the open-source `headroom` engine (Apache-2.0), fetched at f
 **What happens when my trial or subscription ends?**
 Requests pass straight through to Anthropic or OpenAI, uncompressed. Nothing is uninstalled and no port goes dead.
 
-**How many Macs can I use?**
-Two per account.
+**How many computers can I use?**
+Two per account, in any mix of systems.
 
 Full list: [compresso.ai/faq](https://compresso.ai/faq).
 
@@ -154,7 +165,7 @@ Full list: [compresso.ai/faq](https://compresso.ai/faq).
 
 ## What is in this repository
 
-Release artifacts, changelogs, and the auto-updater manifests the app consumes (`latest.json`). The application source is developed privately; this repo is the distribution and release-notes surface.
+Release artifacts, changelogs, and the auto-updater manifests the app consumes (`latest.json`, and one per system). The application source is developed privately; this repo is the distribution and release-notes surface.
 
 - [Changelog](CHANGELOG.md)
 - [All releases](https://github.com/armanzeroeight/compresso/releases)
